@@ -1,0 +1,237 @@
+:root {
+      --primary-color: #28a745;
+      --secondary-color: #007bff;
+      --danger-color: #dc3545;
+      --background-light: #f4f4f4;
+      --background-white: #fff;
+      --border-color: #ddd;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: 'Noto Sans Khmer', sans-serif;
+      padding: 20px;
+      margin: 0;
+      background: var(--background-light);
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: var(--primary-color);
+      font-size: 2em;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-sizing: border-box;
+      background-color: var(--background-white);
+      appearance: none;
+      /* Remove default arrow in some browsers */
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2C197.6c-4.4%2C4.4-10.8%2C6.9-17.7%2C6.9c-6.8%2C0-13.3-2.7-17.7-6.9L146.2%2C88.2L40.9%2C193.5c-4.4%2C4.4-10.8%2C6.9-17.7%2C6.9c-6.8%2C0-13.3-2.7-17.7-6.9c-9.7-9.7-9.7-25.4%2C0-35.1l111.4-111.4c4.4-4.4%2C10.8-6.9%2C17.7-6.9c6.8%2C0%2C13.3%2C2.7%2C17.7%2C6.9l111.4%2C111.4C296.7%2C172.2%2C296.7%2C187.9%2C287%2C197.6z%22%2F%3E%3C%2Fsvg%3E');
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px;
+    }
+
+    #orderDisplay {
+      background: var(--background-white);
+      border-radius: 12px;
+      box-shadow: 0 5px 15px var(--shadow-medium);
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      font-size: 1em;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 8px;
+      font-size: 0.95em;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      text-align: center;
+      margin: 2px 0;
+    }
+
+    .action-button {
+      padding: 12px;
+      font-size: 1.1em;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.1s;
+      display: block;
+    }
+
+    .calc-btn {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .calc-btn:hover {
+      background-color: #0056b3;
+      transform: translateY(-1px);
+    }
+
+    .clear-btn {
+      background-color: var(--danger-color);
+      color: white;
+      margin-bottom: 15px;
+      /* Space before back link */
+    }
+
+    .clear-btn:hover {
+      background-color: #c82333;
+      transform: translateY(-1px);
+    }
+
+    .total-display {
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 1.2em;
+      background: #e9ffe9;
+      /* Light green background for total */
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid var(--primary-color);
+      color: #1a5e2a;
+    }
+
+    .total-detail {
+      font-size: 0.9em;
+      color: #555;
+      margin-top: 10px;
+      text-align: left;
+      border-top: 1px dashed #ccc;
+      padding-top: 10px;
+    }
+
+    .total-detail div {
+      margin-bottom: 5px;
+    }
+
+    .remove-btn {
+      background: var(--danger-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 0.9em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .remove-btn:hover {
+      background: #c82333;
+      transform: scale(1.1);
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--secondary-color);
+      text-decoration: none;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #0056b3;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      th,
+      td {
+        padding: 8px;
+        font-size: 0.9em;
+      }
+
+      input[type="number"] {
+        width: 50px;
+        padding: 6px;
+      }
+
+      .action-button {
+        font-size: 1em;
+        padding: 10px;
+      }
+
+      .total-display {
+        font-size: 1.1em;
+      }
+    }
+
+    @media (max-width: 500px) {
+      h2 {
+        font-size: 1.8em;
+      }
+
+      #orderDisplay {
+        padding: 15px;
+      }
+
+      th,
+      td {
+        font-size: 0.85em;
+      }
+
+      .remove-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 0.8em;
+      }
+    }

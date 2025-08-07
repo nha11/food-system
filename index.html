@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
+  <link href="menu.css" rel="stylesheet">
+  <title>Food Menu Order</title>
+
+</head>
+
+<body>
+  <h1>🍽️ តារាងមុខម្ហូប</h1>
+  <form id="menuForm">
+
+
+    <div class="menu-grid">
+      <div class="item" data-item-name="សាច់អាំងលាយ">
+        <label>
+          <input type="checkbox" name="food" value="សាច់អាំងលាយ" data-price="1000" onchange="toggleQty(this)">
+          <img src="images/sacko.jpg" alt="សាច់អាំងលាយ">
+          <span class="item-label-text">សាច់អាំងលាយ (1000៛)</span>
+          <input type="number" name="qty-សាច់អាំងលាយ" min="1" value="1" style="display:none;">
+        </label>
+      </div>
+
+      <div class="item" data-item-name="សាច់គោអាំង">
+        <label>
+          <input type="checkbox" name="food" value="សាច់គោអាំង" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/sacko.jpg" alt="សាច់គោអាំង">
+          <span class="item-label-text">សាច់គោអាំង (1,000៛)</span>
+          <input type="number" name="qty-សាច់គោអាំង" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="ស្លាបមាន់">
+        <label>
+          <input type="checkbox" name="food" value="ស្លាបមាន់" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/Wing.jpg" alt="ស្លាបមាន់">
+          <span class="item-label-text">ស្លាបមាន់ (1,000៛)</span>
+          <input type="number" name="qty-ស្លាបមាន់" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="គូទមាន់">
+        <label>
+          <input type="checkbox" name="food" value="គូទមាន់" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/Kut.jpg" alt="គូទមាន់">
+          <span class="item-label-text">គូទមាន់ (1,000៛)</span>
+          <input type="number" name="qty-គូទមាន់" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="កោះមាន់">
+        <label>
+          <input type="checkbox" name="food" value="កោះមាន់" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/kors.jpg" alt="កោះមាន់">
+          <span class="item-label-text">កោះមាន់ (1,000៛)</span>
+          <input type="number" name="qty-កោះមាន់" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="សាច់ក្រក">
+        <label>
+          <input type="checkbox" name="food" value="សាច់ក្រក" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/krok.jpg" alt="សាច់ក្រក">
+          <span class="item-label-text">សាច់ក្រក (1,000៛)</span>
+          <input type="number" name="qty-សាច់ក្រក" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="ពងទាកូន">
+        <label>
+          <input type="checkbox" name="food" value="ពងទាកូន" data-price="1500" onchange="toggleQty(this)" />
+          <img src="images/" alt="ពងទាកូន">
+          <span class="item-label-text">ពងទាកូន (1,500៛)</span>
+          <input type="number" name="qty-ពងទាកូន" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="នំប៉ាំងអាំង">
+        <label>
+          <input type="checkbox" name="food" value="នំប៉ាំងអាំង" data-price="1000" onchange="toggleQty(this)" />
+          <img src="images/" alt="នំប៉ាំងអាំង">
+          <span class="item-label-text">នំប៉ាំងអាំង (1,000៛)</span>
+          <input type="number" name="qty-នំប៉ាំងអាំង" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+      <div class="item" data-item-name="ងៀតគោ">
+        <label>
+          <input type="checkbox" name="food" value="ងៀតគោ" data-price="10000" onchange="toggleQty(this)" />
+          <img src="images/" alt="ងៀតគោ">
+          <span class="item-label-text">ងៀតគោ (10000៛)</span>
+          <input type="number" name="qty-ងៀតគោ" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+      <div class="item" data-item-name="ងៀតក្របី">
+        <label>
+          <input type="checkbox" name="food" value="ងៀតក្របី" data-price="10000" onchange="toggleQty(this)" />
+          <img src="images/" alt="ងៀតក្របី">
+          <span class="item-label-text">ងៀតក្របី (10000៛)</span>
+          <input type="number" name="qty-ងៀតក្របី" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="យាយហ៊ឺ">
+        <label>
+          <input type="checkbox" name="food" value="យាយហ៊ឺ" data-price="5000" onchange="toggleQty(this)" />
+          <img src="images/yeayhue.jpg" alt="យាយហ៊ឺ">
+          <span class="item-label-text">យាយហ៊ឺ (5000៛)</span>
+          <input type="number" name="qty-យាយហ៊ឺ" min="0" value="0" style="display: none;" />
+        </label>
+      </div>
+
+      <div class="item" data-item-name="ស្រា">
+        <label>
+          <input type="checkbox" name="food" value="ស្រា" onchange="toggleQty(this)">
+          <img src="images/" alt="ស្រា">
+          <span class="item-label-text">ស្រា (ជ្រើសរើសតំលៃ)</span>
+          <select name="price-ស្រា" style="display:none;">
+            <option value="" disabled selected>-- ជ្រើសរើសតំលៃ --</option>
+            <option value="2500">2500៛</option>
+            <option value="3000">3000៛</option>
+            <option value="3500">3500៛</option>
+            <option value="6000">6000៛</option>
+          </select>
+          <input type="number" name="qty-ស្រា" min="1" value="1" style="display:none;">
+        </label>
+      </div>
+
+      <div class="item" data-item-name="ប្រហិតចៀន">
+        <label>
+          <input type="checkbox" name="food" value="ប្រហិតចៀន" onchange="toggleQty(this)">
+          <img src="images/het.jpg" alt="ប្រហិតចៀន">
+          <span class="item-label-text">ប្រហិតចៀន (តំលៃផ្ទាល់ខ្លួន)</span>
+          <input type="number" name="customPrice-ប្រហិតចៀន" min="0" placeholder="បញ្ចូលតំលៃ" style="display:none;">
+        </label>
+      </div>
+
+      <div class="item" data-item-name="បុកល្ហុង">
+        <label>
+          <input type="checkbox" name="food" value="បុកល្ហុង" onchange="toggleQty(this)">
+          <img src="images/" alt="បុកល្ហុង">
+          <span class="item-label-text">បុកល្ហុង (តំលៃផ្ទាល់ខ្លួន)</span>
+          <select name="price-បុកល្ហុង" style="display:none;">
+            <option value="" disabled selected>-- ទំហំ --</option>
+            <option value="10000">ចានធំ</option>
+            <option value="7000">ចានតូច</option>
+          </select>
+          <input type="number" name="customPrice-បុកល្ហុង" min="0" placeholder="ឬបញ្ចូលតំលៃ" style="display:none;">
+        </label>
+      </div>
+
+
+      <div class="item" data-item-name="ពងមាន់អាំង">
+        <label>
+          <input type="checkbox" name="food" value="ពងមាន់អាំង" onchange="toggleQty(this)">
+          <img src="images/" alt="ពងមាន់អាំង">
+          <span class="item-label-text">ពងមាន់អាំង (1=1500, 2=2500)</span>
+          <input type="number" name="qty-ពងមាន់អាំង" min="1" value="1" style="display:none;">
+        </label>
+      </div>
+
+      <div class="item" data-item-name="ឆា">
+        <label>
+          <input type="checkbox" name="food" value="ឆា" onchange="toggleQty(this)">
+          <img src="images/" alt="ឆា/ភ្លា">
+          <span class="item-label-text">ប្រភេទឆា និង ភ្លា</span>
+          <select name="meat-ឆា" style="display:none;">
+            <option value="" disabled selected>-- ជ្រើសរើស --</option>
+            <option value="ឆាសាច់គោ-10000">ឆាសាច់គោ (10000៛)</option>
+            <option value="ឆាកង្កែប-10000">ឆាកង្កែប (10000៛)</option>
+            <option value="ឆាអន្ទង់-10000">ឆាអន្ទង់ (10000៛)</option>
+            <option value="ភ្លាសាច់គោ-10000">ភ្លាសាច់គោ (10000៛)</option>
+          </select>
+          <input type="number" name="qty-ឆា" min="1" value="1" style="display:none;">
+        </label>
+      </div>
+    </div>
+
+    <label for="tableId">
+      <h1>🪑 ជ្រើសរើសលេខតុ :</h1>
+    </label>
+    <select id="tableId" required>
+      <option value="">-- ជ្រើសយក --</option>
+      <option value="Table 1">តុលេខ 1</option>
+      <option value="Table 2">តុលេខ 2</option>
+      <option value="Table 3">តុលេខ 3</option>
+      <option value="Table 4">តុលេខ 4</option>
+      <option value="Table 5">តុលេខ 5</option>
+      <option value="Table 6">តុលេខ 6</option>
+      <option value="Table 7">តុលេខ 7</option>
+      <option value="Table 8">តុលេខ 8</option>
+      <option value="Table 9">តុលេខ 9</option>
+      <option value="Table 10">តុលេខ 10</option>
+      <option value="Table 11">តុលេខ 11</option>
+      <option value="Table 12">តុលេខ 12</option>
+    </select>
+
+    <button type="submit" id="submitOrderBtn" disabled>Submit Order</button>
+  </form>
+
+  <a href="current-order.html">🔁 Go to Current Order</a>
+
+  <div id="confirmModal" style="display:none;">
+    <div class="modal-content">
+      <h3>🧾 Confirm Your Order</h3>
+      <ul id="orderSummary"></ul>
+      <div class="modal-actions">
+        <button id="confirmBtn" class="confirm-btn">✅ Confirm</button>
+        <button type="button" id="cancelBtn" class="cancel-btn">❌ Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuForm = document.getElementById("menuForm");
+      const confirmModal = document.getElementById("confirmModal");
+      const orderSummary = document.getElementById("orderSummary");
+      const confirmBtn = document.getElementById("confirmBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const tableIdSelect = document.getElementById("tableId");
+      const submitOrderBtn = document.getElementById("submitOrderBtn");
+
+      let selectedItems = [];
+
+      // Enable/disable submit button based on table selection
+      tableIdSelect.addEventListener('change', () => {
+        submitOrderBtn.disabled = !tableIdSelect.value;
+      });
+
+      cancelBtn.addEventListener("click", () => {
+        confirmModal.style.display = "none";
+      });
+
+      menuForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const tableId = tableIdSelect.value;
+        if (!tableId) {
+          alert("Please select a table.");
+          return;
+        }
+
+        selectedItems = [];
+        let validationFailed = false; // Flag to track validation
+
+        document.querySelectorAll('input[name="food"]:checked').forEach((checkbox) => {
+          const name = checkbox.value;
+          const isSpecialPriceItem = name === "ប្រហិតចៀន"; // Item with only custom price input
+          const isDropdownOrCustomPriceItem = name === "បុកល្ហុង"; // Item with both dropdown and custom price
+          const isCha = name === "ឆា";
+          const isSra = name === "ស្រា";
+          const isChicken = name === "ពងមាន់អាំង";
+
+          let price = 0;
+          let quantity = 1;
+          let itemName = name;
+
+          const qtyInput = document.querySelector(`input[name="qty-${name}"]`);
+          const customPriceInput = document.querySelector(`input[name="customPrice-${name}"]`);
+          const priceSelect = document.querySelector(`select[name="price-${name}"]`);
+          const meatSelect = document.querySelector(`select[name="meat-${name}"]`);
+
+          // Handle quantity for items that have a quantity input (most items)
+          if (qtyInput && qtyInput.style.display !== 'none') {
+            quantity = parseInt(qtyInput.value) || 1;
+          }
+
+          if (isSpecialPriceItem) {
+            price = parseFloat(customPriceInput.value) || 0;
+            if (price === 0) {
+              alert(`Please enter a price for ${name}.`);
+              validationFailed = true;
+              return;
+            }
+          } else if (isDropdownOrCustomPriceItem) {
+            if (priceSelect && priceSelect.value) {
+              price = parseFloat(priceSelect.value);
+            } else if (customPriceInput && customPriceInput.value) {
+              price = parseFloat(customPriceInput.value);
+            } else {
+              alert(`Please select a size or enter a custom price for ${name}.`);
+              validationFailed = true;
+              return;
+            }
+          } else if (isCha) {
+            if (meatSelect && meatSelect.value) {
+              const [meatType, meatPrice] = meatSelect.value.split('-');
+              itemName = `${meatType}`;
+              price = parseFloat(meatPrice);
+            } else {
+              alert(`Please select a type for ${name}.`);
+              validationFailed = true;
+              return;
+            }
+          } else if (isSra) { // Specific check for 'ស្រា' price selection
+            if (priceSelect && priceSelect.value) {
+              price = parseFloat(priceSelect.value);
+            } else {
+              alert(`Please select a price for ${name}.`);
+              validationFailed = true;
+              return;
+            }
+          } else if (checkbox.dataset.price) {
+            price = parseFloat(checkbox.dataset.price);
+          }
+
+
+          // Special logic for ពងមាន់អាំង
+          if (isChicken) {
+            // Price calculation for chicken eggs is done at the total summary,
+            // but we need to ensure it's added to selectedItems even if price is initially 0
+            // The price property here will represent the unit price if needed, otherwise 0
+            // The actual total for chicken will be calculated in the summary and current-order
+            price = 0; // Price will be calculated dynamically based on quantity (1=1500, 2+=2500 per pair)
+          }
+
+          // Only add item if validation passed for this item
+          if (!validationFailed) {
+            selectedItems.push({
+              name: itemName,
+              price: price, // This will be per unit price for most, or 0 for chicken eggs
+              quantity: quantity,
+              total: (price * quantity) // Initial total, will be recalculated for chicken eggs
+            });
+          }
+        });
+
+        if (validationFailed) {
+          selectedItems = []; // Clear selected items if any validation failed
+          return; // Stop submission
+        }
+
+
+        if (selectedItems.length === 0) {
+          alert("No items selected.");
+          return;
+        }
+
+        orderSummary.innerHTML = "";
+        let grandTotalForModal = 0;
+        selectedItems.forEach(item => {
+          let itemTotal = item.price * item.quantity;
+          if (item.name === "ពងមាន់អាំង") {
+            const pairs = Math.floor(item.quantity / 2);
+            const singles = item.quantity % 2;
+            itemTotal = pairs * 2500 + singles * 1500;
+          }
+          grandTotalForModal += itemTotal;
+
+          const li = document.createElement("li");
+          li.textContent = `🍽️ ${item.name} (${item.quantity} × ${item.price}៛) = ${itemTotal.toFixed(2)}៛`;
+          // For chicken eggs, display total correctly in modal
+          if (item.name === "ពងមាន់អាំង") {
+            li.textContent = `🍽️ ${item.name} (${item.quantity} qty) = ${itemTotal.toFixed(2)}៛`;
+          }
+          orderSummary.appendChild(li);
+        });
+
+        const totalLi = document.createElement("li");
+        totalLi.innerHTML = `<br><strong>Total Order: ${grandTotalForModal.toFixed(2)}៛</strong>`;
+        orderSummary.appendChild(totalLi);
+
+
+        confirmModal.style.display = "flex";
+      });
+
+      confirmBtn.addEventListener("click", () => {
+        const tableId = tableIdSelect.value;
+        const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+        const current = allOrders[tableId] || [];
+
+        selectedItems.forEach(newItem => {
+          const isSpecialPriceItem = newItem.name === "ប្រហិតចៀន" || newItem.name === "បុកល្ហុង";
+          const isChicken = newItem.name === "ពងមាន់អាំង";
+
+          // For 'ឆា' items, we need to match by name (e.g., 'ឆាសាច់គោ')
+          const existingItemIndex = current.findIndex(item =>
+            item.name === newItem.name &&
+            // For special items, also match by the specific price if it's not a sum-up
+            (isSpecialPriceItem ? item.price === newItem.price : true)
+          );
+
+          if (existingItemIndex > -1) {
+            const existingItem = current[existingItemIndex];
+            if (isSpecialPriceItem) {
+              // For items like "ប្រហិតចៀន" or "បុកល្ហុង" (if using custom price input),
+              // we add the new price to the existing item's price and update quantity to 1
+              existingItem.price += newItem.price;
+              existingItem.quantity = 1; // It represents a new addition, not combined quantity of units
+              existingItem.total = existingItem.price.toFixed(2);
+            } else if (isChicken) {
+              existingItem.quantity += newItem.quantity;
+              // Recalculate total price for chicken based on new combined quantity
+              const pairs = Math.floor(existingItem.quantity / 2);
+              const singles = existingItem.quantity % 2;
+              existingItem.price = pairs * 2500 + singles * 1500; // Update the stored price to be the actual total for this item
+              existingItem.total = existingItem.price.toFixed(2);
+            } else {
+              existingItem.quantity += newItem.quantity;
+              existingItem.total = (existingItem.quantity * existingItem.price).toFixed(2);
+            }
+          } else {
+            // For new items, if it's chicken, set its initial price to its calculated total
+            if (isChicken) {
+              const pairs = Math.floor(newItem.quantity / 2);
+              const singles = newItem.quantity % 2;
+              newItem.price = pairs * 2500 + singles * 1500; // Store the actual total as price for the item
+              newItem.total = newItem.price.toFixed(2);
+            } else {
+              newItem.total = (newItem.price * newItem.quantity).toFixed(2);
+            }
+            current.push(newItem);
+          }
+        });
+
+
+        allOrders[tableId] = current;
+        localStorage.setItem("allOrders", JSON.stringify(allOrders));
+        alert("✅ Order submitted!");
+        // Clear selected items and reset form
+        selectedItems = [];
+        menuForm.reset();
+        document.querySelectorAll('.item').forEach(item => item.classList.remove('checked'));
+        document.querySelectorAll('input[type="number"], select').forEach(input => {
+          if (input.name.startsWith('qty-')) input.value = '1'; // Reset qty to 1
+          if (input.name.startsWith('customPrice-')) input.value = ''; // Clear custom prices
+          if (input.name.startsWith('price-') || input.name.startsWith('meat-')) {
+            input.value = ''; // Clear dropdowns
+            // Also reset selected attribute for the default option
+            if (input.options && input.options[0]) {
+              input.options[0].selected = true;
+            }
+          }
+          input.style.display = 'none';
+        });
+
+        submitOrderBtn.disabled = true; // Disable submit button again
+
+        confirmModal.style.display = "none";
+
+        // Add this line to redirect to current-order.html
+        window.location.href = "current-order.html"; //
+      });
+    });
+
+    function toggleQty(checkbox) {
+      const name = checkbox.value;
+      const itemElement = checkbox.closest(".item");
+
+      // Select all related inputs/selects within the current item's label
+      const qtyInput = itemElement.querySelector(`input[name="qty-${name}"]`);
+      const priceInput = itemElement.querySelector(`input[name="customPrice-${name}"]`);
+      const selectInput = itemElement.querySelector(`select[name="price-${name}"]`);
+      const meatSelect = itemElement.querySelector(`select[name="meat-${name}"]`);
+
+      if (checkbox.checked) {
+        if (qtyInput) qtyInput.style.display = "inline-block";
+        if (priceInput) priceInput.style.display = "inline-block";
+        if (selectInput) selectInput.style.display = "inline-block";
+        if (meatSelect) meatSelect.style.display = "inline-block";
+        itemElement.classList.add("checked");
+      } else {
+        if (qtyInput) {
+          qtyInput.style.display = "none";
+          qtyInput.value = (name === 'ស្រា' || name === 'ពងមាន់អាំង' || name === 'ឆា') ? '1' : '0'; // Reset qty to 1 for specific items, 0 for others
+        }
+        if (priceInput) priceInput.style.display = "none", priceInput.value = "";
+        if (selectInput) {
+          selectInput.style.display = "none";
+          selectInput.value = ""; // Clear selected value
+          if (selectInput.options && selectInput.options[0]) {
+            selectInput.options[0].selected = true; // Reset to placeholder
+          }
+        }
+        if (meatSelect) {
+          meatSelect.style.display = "none";
+          meatSelect.value = ""; // Clear selected value
+          if (meatSelect.options && meatSelect.options[0]) {
+            meatSelect.options[0].selected = true; // Reset to placeholder
+          }
+        }
+        itemElement.classList.remove("checked");
+      }
+    }
+    // Initialize state on page load for qty inputs
+    document.querySelectorAll('.item input[type="checkbox"]').forEach(checkbox => {
+      const name = checkbox.value;
+      const itemElement = checkbox.closest(".item");
+      const qtyInput = itemElement.querySelector(`input[name="qty-${name}"]`);
+      const priceInput = itemElement.querySelector(`input[name="customPrice-${name}"]`);
+      const selectInput = itemElement.querySelector(`select[name="price-${name}"]`);
+      const meatSelect = itemElement.querySelector(`select[name="meat-${name}"]`);
+
+      // Ensure initial display is correct based on checkbox state (for page reload or history back)
+      if (checkbox.checked) {
+        if (qtyInput) qtyInput.style.display = "inline-block";
+        if (priceInput) priceInput.style.display = "inline-block";
+        if (selectInput) selectInput.style.display = "inline-block";
+        if (meatSelect) meatSelect.style.display = "inline-block";
+        itemElement.classList.add("checked");
+      } else {
+        if (qtyInput) qtyInput.style.display = "none";
+        if (priceInput) priceInput.style.display = "none";
+        if (selectInput) selectInput.style.display = "none";
+        if (meatSelect) meatSelect.style.display = "none";
+        itemElement.classList.remove("checked");
+      }
+    });
+  </script>
+
+</body>
+</html>

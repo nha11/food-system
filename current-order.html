@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="order.css" rel="stylesheet">
+  <title>Current Table Order</title>
+
+</head>
+
+<body>
+  <h2>🧾 Current Table Order</h2>
+
+  <select id="tableSelect">
+    <option value="">-- ជ្រើសយក --</option>
+    <option value="Table 1">តុលេខ 1</option>
+    <option value="Table 2">តុលេខ 2</option>
+    <option value="Table 3">តុលេខ 3</option>
+    <option value="Table 4">តុលេខ 4</option>
+    <option value="Table 5">តុលេខ 5</option>
+    <option value="Table 6">តុលេខ 6</option>
+    <option value="Table 7">តុលេខ 7</option>
+    <option value="Table 8">តុលេខ 8</option>
+    <option value="Table 9">តុលេខ 9</option>
+    <option value="Table 10">តុលេខ 10</option>
+    <option value="Table 11">តុលេខ 11</option>
+    <option value="Table 12">តុលេខ 12</option>
+  </select>
+
+  <div id="orderDisplay" style="display:none;">
+    <table>
+      <thead>
+        <tr>
+          <th>មុខម្ហូប</th>
+          <th>តំលៃ</th>
+          <th>ចំនួន<br><small>+ ដូរ</small></th>
+          <th>សរុប</th>
+          <th>លុប</th>
+        </tr>
+      </thead>
+      <tbody id="orderBody"></tbody>
+    </table>
+
+    <button class="action-button calc-btn" onclick="calculateGrandTotal()">💰 គណនាប្រាក់សរុប</button>
+    <div class="total-display" id="totalDisplay"></div>
+
+    <button class="action-button clear-btn" onclick="clearOrder()">🗑️ ជម្រះតុ</button>
+  </div>
+
+  <br>
+  <a href="index.html">🍽️ ត្រលប់ទៅតារាងមុខម្ហូប</a>
+
+  <script>
+    let selectedTable = '';
+    
+    const tableSelect = document.getElementById("tableSelect");
+    const orderDisplay = document.getElementById("orderDisplay");
+    const orderBody = document.getElementById("orderBody");
+    const totalDisplay = document.getElementById("totalDisplay");
+
+    // Load selected table from localStorage if available
+    document.addEventListener('DOMContentLoaded', () => {
+      const lastSelectedTable = localStorage.getItem('lastSelectedTable');
+      if (lastSelectedTable) {
+        tableSelect.value = lastSelectedTable;
+        selectedTable = lastSelectedTable;
+        renderOrder();
+      }
+    });
+
+    tableSelect.addEventListener("change", () => {
+      selectedTable = tableSelect.value;
+      localStorage.setItem('lastSelectedTable', selectedTable); // Save selected table
+      renderOrder();
+    });
+
+    function renderOrder() {
+      orderBody.innerHTML = '';
+      totalDisplay.textContent = '';
+
+      const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+      const items = allOrders[selectedTable] || [];
+
+      if (!selectedTable || items.length === 0) {
+        orderDisplay.style.display = 'none';
+        return;
+      }
+
+      orderDisplay.style.display = 'block';
+
+      items.forEach((item, i) => {
+        const isSra = item.name.includes('ស្រា');
+        const isChicken = item.name === 'ពងមាន់អាំង';
+        const isSpecialPriceItem = item.name === "ប្រហិតចៀន" || item.name === "បុកល្ហុង";
+
+        let displayPrice = item.price;
+        let totalPerItem = item.price * item.quantity; // Default calculation
+
+        if (isChicken) {
+          // For chicken, item.price already holds the calculated total for its current quantity
+          totalPerItem = item.price;
+          // To display a 'unit' price in the table, we'd need to reverse engineer or store it.
+          // For now, let's just show the total for the item and indicate it's special.
+          displayPrice = 'Special'; // Or a more descriptive text
+        } else if (isSpecialPriceItem) {
+          // For items like 'ប្រហិតចៀន' or 'បុកល្ហុង' where price is sum of multiple entries
+          // We display the current sum as price, and quantity as 1 (representing one 'order' of that item)
+          totalPerItem = item.price;
+          displayPrice = item.price;
+        }
+
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+        <td>${item.name}</td>
+        <td>${displayPrice}៛</td>
+        <td>
+          <input type="number" value="${item.quantity}" min="1" onchange="updateQty(${i}, this.value, '${item.name}')" /><br>
+          ${isSra ? `
+            <small>ដូរ:</small><br>
+            <input type="number" min="0" value="${item.changeQty || 0}" onchange="updateChange(${i}, this.value)" />
+          ` : ''}
+        </td>
+        <td>${totalPerItem.toFixed(2)}៛</td>
+        <td><button class="remove-btn" onclick="removeItem(${i})">❌</button></td>
+      `;
+        orderBody.appendChild(row);
+      });
+    }
+
+    function updateQty(index, newQtyStr, itemName) {
+      const newQty = parseInt(newQtyStr);
+      if (isNaN(newQty) || newQty < 0) return;
+
+      const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+      const order = allOrders[selectedTable];
+
+      if (!order || !order[index]) return;
+
+      order[index].quantity = newQty;
+
+      // Special handling for 'ពងមាន់អាំង' total price update
+      if (itemName === 'ពងមាន់អាំង') {
+        const pairs = Math.floor(newQty / 2);
+        const singles = newQty % 2;
+        order[index].price = pairs * 2500 + singles * 1500; // Update stored price to reflect total
+        order[index].total = order[index].price.toFixed(2);
+      } else {
+        // For other items, recalculate total based on original unit price
+        order[index].total = (order[index].price * order[index].quantity).toFixed(2);
+      }
+
+
+      localStorage.setItem("allOrders", JSON.stringify(allOrders));
+      renderOrder(); // Re-render to show updated totals immediately
+    }
+
+    function updateChange(index, newChangeQtyStr) {
+      const newChangeQty = parseInt(newChangeQtyStr);
+      if (isNaN(newChangeQty) || newChangeQty < 0) return;
+
+      const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+      const order = allOrders[selectedTable];
+      if (!order || !order[index]) return;
+
+      order[index].changeQty = newChangeQty;
+      localStorage.setItem("allOrders", JSON.stringify(allOrders));
+    }
+
+    function removeItem(index) {
+      const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+      const order = allOrders[selectedTable];
+
+      if (!order || !order[index]) return;
+
+      if (confirm(`Are you sure you want to remove "${order[index].name}"?`)) {
+        order.splice(index, 1);
+        if (order.length === 0) {
+          delete allOrders[selectedTable];
+        } else {
+          allOrders[selectedTable] = order;
+        }
+
+        localStorage.setItem("allOrders", JSON.stringify(allOrders));
+        renderOrder();
+      }
+    }
+
+    function clearOrder() {
+      if (!selectedTable) return;
+      if (confirm(`Clear all orders for ${selectedTable}? This action cannot be undone.`)) {
+        const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+        delete allOrders[selectedTable];
+        localStorage.setItem("allOrders", JSON.stringify(allOrders));
+        renderOrder();
+      }
+    }
+
+    function calculateGrandTotal() {
+      const allOrders = JSON.parse(localStorage.getItem("allOrders")) || {};
+      const items = allOrders[selectedTable] || [];
+
+      let total = 0;
+      let detailHtml = '';
+      let hasDetails = false;
+
+      items.forEach(item => {
+        let itemSubtotal = 0;
+        if (item.name.includes("ស្រា")) {
+          const qty = item.quantity;
+          const pricePerUnit = item.price; // Stored as per unit price
+          const changeQty = item.changeQty || 0;
+
+          let changePerUnit = 0;
+          if (pricePerUnit === 2500 || pricePerUnit === 3000) {
+            changePerUnit = 1000;
+          } else if (pricePerUnit === 3500) {
+            changePerUnit = 1500;
+          }
+
+          const removeQty = Math.min(changeQty, qty);
+          const remainQty = qty - removeQty;
+
+          const subtotalForRemaining = remainQty * pricePerUnit;
+          const changeAmount = removeQty * changePerUnit;
+
+          itemSubtotal = subtotalForRemaining + changeAmount;
+          total += itemSubtotal;
+
+          if (removeQty > 0) {
+            detailHtml += `<div>ដូរ ${item.name}: ${removeQty} x ${changePerUnit}៛ = ${changeAmount.toFixed(2)}៛</div>`;
+            hasDetails = true;
+          }
+          if (remainQty > 0) {
+            detailHtml += `<div>នៅសល់ ${item.name}: ${remainQty} x ${pricePerUnit}៛ = ${subtotalForRemaining.toFixed(2)}៛</div>`;
+            hasDetails = true;
+          }
+        } else if (item.name === "ពងមាន់អាំង") {
+          // For 'ពងមាន់អាំង', item.price already holds the calculated total based on its quantity
+          itemSubtotal = item.price;
+          total += itemSubtotal;
+          detailHtml += `<div>${item.name}: ${item.quantity} (pcs) = ${itemSubtotal.toFixed(2)}៛</div>`;
+          hasDetails = true;
+        } else {
+          itemSubtotal = item.price * item.quantity;
+          total += itemSubtotal;
+          detailHtml += `<div>${item.name}: ${item.quantity} x ${item.price}៛ = ${itemSubtotal.toFixed(2)}៛</div>`;
+          hasDetails = true;
+        }
+      });
+
+      let finalDisplay = `<strong>Grand Total: ${total.toFixed(2)}៛</strong>`;
+      if (hasDetails) {
+        finalDisplay = `<div class="total-detail">${detailHtml}</div>` + finalDisplay;
+      }
+
+      totalDisplay.innerHTML = finalDisplay;
+    }
+  </script>
+
+</body>
+
+</html>
